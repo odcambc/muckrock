@@ -21,8 +21,10 @@
 
     // Functions for responding to changes on the jurisdiction input
 
-    function agencyInput(jurisdictionInput) {
-        $('#id_agency').val(null).trigger('change');
+    function agencyInput(jurisdictionInput, clearAgency) {
+        if (clearAgency) {
+            $('#id_agency').val(null).trigger('change');
+        }
         var jurisdiction = $(jurisdictionInput).val();
         if (jurisdiction && jurisdiction.length > 0) {
             $("#id_agency").attr('disabled', false);
@@ -32,13 +34,13 @@
     }
 
     function handleJurisdictionChange(e) {
-        agencyInput(e.target);
+        agencyInput(e.target, true);
     }
 
     var $jurisdiction = $('#id_jurisdiction');
     // We listen to when the jurisdiction input is changed
     $jurisdiction.change(handleJurisdictionChange);
-    // We call it once, just to initialize everything
-    agencyInput($jurisdiction);
+    // On initial load, only set disabled state; do not clear agency (preserves agency when editing)
+    agencyInput($jurisdiction, false);
 </script>
 {% endblock %}
